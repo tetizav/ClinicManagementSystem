@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-5">
+
+    ```
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+        <div class="container-fluid py-4">
+            <h1 class="display-5 fw-bold">Clinic Management System</h1>
+
+            <p class="col-md-8 fs-5">
+                This application allows patients to book medical appointments online
+                based on the available schedules of medical employees.
+            </p>
+
+            <a asp-controller="Booking"
+               asp-action="Index"
+               class="btn btn-primary btn-lg">
+                Book an Appointment
+            </a>
+        </div>
+    </div>
+
+    <div class="row text-center">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">1. Select a Medical Procedure</h5>
+                    <p class="card-text">
+                        Choose the medical procedure you want to book.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">2. Select a Medical Employee</h5>
+                    <p class="card-text">
+                        The system displays only medical employees qualified to perform the selected procedure.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">3. Book an Appointment</h5>
+                    <p class="card-text">
+                        Select an available time slot and confirm your appointment.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    ```
+
+</div>

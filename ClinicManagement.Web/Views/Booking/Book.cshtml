@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Book an Appointment";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Book an Appointment</h2>
+
+    <div class="alert alert-info">
+        <strong>Procedure:</strong> @ViewBag.Procedure.Name <br />
+        <strong>Medical Employee:</strong> @ViewBag.Employee.FirstName @ViewBag.Employee.LastName <br />
+        <strong>Date:</strong> @ViewBag.Date <br />
+        <strong>Time:</strong> @ViewBag.Time
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-action="Book" method="post">
+
+                <input type="hidden" name="procedureId" value="@ViewBag.Procedure.Id" />
+                <input type="hidden" name="employeeId" value="@ViewBag.Employee.Id" />
+                <input type="hidden" name="date" value="@ViewBag.Date" />
+                <input type="hidden" name="time" value="@ViewBag.Time" />
+
+                <div class="mb-3">
+                    <label class="form-label">PESEL Number</label>
+                    <input name="pesel"
+                           class="form-control"
+                           maxlength="11"
+                           placeholder="Enter your PESEL number" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <input name="address"
+                           class="form-control"
+                           placeholder="Enter your address" />
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Book Appointment
+                </button>
+
+                <a asp-action="Terms"
+                   asp-route-procedureId="@ViewBag.Procedure.Id"
+                   asp-route-employeeId="@ViewBag.Employee.Id"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Book an Appointment";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Book an Appointment</h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form asp-action="Index" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Select a medical procedure</label>
+                    <select name="procedureId" asp-items="ViewBag.Procedures" class="form-select">
+                        <option value="">-- select --</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Show medical employees
+                </button>
+            </form>
+        </div>
+    </div>
+
+    @if (ViewBag.Employees != null)
+    {
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="mb-3">Available Medical Employees</h4>
+
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>Medical Employee</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var employee in ViewBag.Employees)
+                        {
+                            <tr>
+                                <td>@employee.FullName</td>
+                                <td class="text-end">
+                                    <a class="btn btn-outline-primary btn-sm"
+                                       asp-action="Terms"
+                                       asp-route-procedureId="@ViewBag.ProcedureId"
+                                       asp-route-employeeId="@employee.Id">
+                                        Show available time slots
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

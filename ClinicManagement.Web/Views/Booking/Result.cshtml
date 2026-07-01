@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Booking Result";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h2 class="mb-3">Booking Result</h2>
+
+            <p class="fs-5">@ViewBag.Message</p>
+
+            @if (ViewBag.Date != null)
+            {
+                <hr />
+
+                <p><strong>Procedure:</strong> @ViewBag.ProcedureName</p>
+                <p><strong>Medical Employee:</strong> @ViewBag.EmployeeName</p>
+                <p><strong>Office:</strong> @ViewBag.OfficeNumber</p>
+                <p><strong>Date:</strong> @ViewBag.Date</p>
+                <p><strong>Time:</strong> @ViewBag.Time</p>
+            }
+
+            <div class="mt-4">
+                <a asp-action="Index" class="btn btn-primary">
+                    Back to Booking
+                </a>
+
+                @if (ViewBag.ProcedureId != null && ViewBag.EmployeeId != null)
+                {
+                    <a asp-action="Terms"
+                       asp-route-procedureId="@ViewBag.ProcedureId"
+                       asp-route-employeeId="@ViewBag.EmployeeId"
+                       class="btn btn-secondary">
+                        View Available Time Slots
+                    </a>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>

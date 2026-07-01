@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ClinicManagement.Desktop</AssemblyName>
+    <RootNamespace>ClinicManagement.Desktop</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClinicManagement.Core\ClinicManagement.Core.csproj" />
+    <ProjectReference Include="..\ClinicManagement.Data\ClinicManagement.Data.csproj" />
+  </ItemGroup>
+
+</Project>
